@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>你被抓的概率有多高？｜低智商犯罪同款测试2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px 16px;
+            min-height: 100vh;
+        }
+
+        /* ===== 封面页 ===== */
+        #cover-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .cover-badge {
+            display: inline-block;
+            background: rgba(255, 107, 107, 0.15);
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .cover-title {
+            font-size: 26px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+        .cover-title .highlight {
+            color: #ff6b6b;
+        }
+        .cover-subtitle {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .cover-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 35px;
+            line-height: 1.8;
+            max-width: 300px;
+        }
+        .cover-features {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .feature-tag {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.6);
+        }
+        .start-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border: none;
+            padding: 14px 50px;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(255,107,107,0.3);
+            letter-spacing: 2px;
+        }
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255,107,107,0.5);
+        }
+
+        /* ===== 问题页 ===== */
+        #quiz-page { display: none; }
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #ee5a24);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+        .question-num {
+            font-size: 12px;
+            color: rgba(255,107,107,0.7);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .question-text {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            color: #fff;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+        .option-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 18px;
+            border-radius: 14px;
+            text-align: left;
+            font-size: 14px;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            line-height: 1.5;
+        }
+        .option-btn:hover {
+            background: rgba(255,107,107,0.1);
+            border-color: rgba(255,107,107,0.3);
+            transform: translateX(4px);
+            color: #ff6b6b;
+        }
+        .option-btn.selected {
+            background: rgba(255,107,107,0.15);
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        /* ===== 结果页 ===== */
+        #result-page { display: none; text-align: center; }
+        .result-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,107,107,0.2);
+            border-radius: 24px;
+            padding: 36px 24px 32px;
+            margin-top: 20px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+        .result-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff6b6b, #ee5a24, transparent);
+        }
+        .result-emoji {
+            font-size: 60px;
+            margin-bottom: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .result-level {
+            display: inline-block;
+            background: rgba(255,107,107,0.15);
+            border: 1px solid rgba(255,107,107,0.3);
+            color: #ff6b6b;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .result-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .result-subtitle {
+            font-size: 13px;
+            color: rgba(255,107,107,0.6);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        .result-desc {
+            font-size: 14px;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.7);
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        .result-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .tag {
+            background: rgba(255,107,107,0.1);
+            border: 1px solid rgba(255,107,107,0.2);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #ff6b6b;
+        }
+        .crime-bar {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+        .crime-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+            margin-bottom: 8px;
+        }
+        .crime-score-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+        .crime-score-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.8s ease;
+        }
+        .crime-percent {
+            font-size: 28px;
+            font-weight: 900;
+            color: #ff6b6b;
+        }
+        .restart-btn {
+            background: rgba(255,107,107,0.12);
+            border: 1px solid rgba(255,107,107,0.3);
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-size: 15px;
+            color: #ff6b6b;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.3s;
+        }
+        .restart-btn:hover {
+            background: rgba(255,107,107,0.2);
+            transform: translateY(-2px);
+        }
+        .share-tip {
+            font-size: 11px;
+            color: rgba(255,255,255,0.25);
+            margin-top: 16px;
+        }
+
+        /* 动画 */
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-up { animation: slideUp 0.45s ease forwards; }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* 粒子背景 */
+        .particles {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: rgba(255,107,107,0.3);
+            border-radius: 50%;
+            animation: drift linear infinite;
+        }
+        @keyframes drift {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* 密码锁 */
+        #password-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(15,23,48,0.97);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .pwd-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,107,107,0.2);
+            border-radius: 24px;
+            padding: 40px 32px;
+            text-align: center;
+            max-width: 340px;
+            width: 90%;
+        }
+        .pwd-icon { font-size: 48px; margin-bottom: 16px; }
+        .pwd-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .pwd-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        .pwd-input {
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,107,107,0.3);
+            border-radius: 14px;
+            padding: 14px 18px;
+            font-size: 22px;
+            text-align: center;
+            letter-spacing: 8px;
+            color: #fff;
+            outline: none;
+            margin-bottom: 16px;
+            font-family: inherit;
+        }
+        .pwd-input:focus {
+            border-color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(255,107,107,0.15);
+        }
+        .pwd-hint {
+            font-size: 11px;
+            color: rgba(255,255,255,0.25);
+            margin-bottom: 20px;
+        }
+        .pwd-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            border: none;
+            padding: 12px 36px;
+            border-radius: 25px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            width: 100%;
+        }
+        .pwd-error {
+            color: #ff6b6b;
+            font-size: 12px;
+            margin-top: 12px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <!-- 封面 -->
+    <div id="cover-page" class="container">
+        <div class="cover-badge">🎬 低智商犯罪 同款测试 · 第2弹</div>
+        <div class="cover-title">你被抓的<br><span class="highlight">概率</span>有多高？</div>
+        <div class="cover-subtitle">—— 反侦察能力大考验 ——</div>
+        <div class="cover-desc">
+            上次测了犯罪智商，这次测测你的反侦察能力<br>
+            如果真的作案，你能撑几天不被抓？😏
+        </div>
+        <div class="cover-features">
+            <span class="feature-tag">🔍 10道灵魂拷问</span>
+            <span class="feature-tag">🎲 选项顺序随机</span>
+            <span class="feature-tag">📊 被抓概率评分</span>
+        </div>
+        <button class="start-btn" onclick="startQuiz()">开始测试</button>
+    </div>
+
+    <!-- 答题页 -->
+    <div id="quiz-page" class="container">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="question-num" id="question-num"></div>
+        <div class="question-text" id="question-text"></div>
+        <div class="options" id="options-container"></div>
+    </div>
+
+    <!-- 结果页 -->
+    <div id="result-page" class="container">
+        <div class="result-card fade-in">
+            <div class="result-emoji" id="result-emoji"></div>
+            <div class="result-level" id="result-level"></div>
+            <div class="result-title" id="result-title"></div>
+            <div class="result-subtitle" id="result-subtitle"></div>
+            <div class="result-desc" id="result-desc"></div>
+            <div class="result-tags" id="result-tags"></div>
+            <div class="crime-bar">
+                <div class="crime-label">被抓概率评分</div>
+                <div class="crime-score-bar">
+                    <div class="crime-score-fill" id="crime-score-fill"></div>
+                </div>
+                <div class="crime-percent" id="crime-percent"></div>
+            </div>
+        </div>
+        <button class="restart-btn" onclick="restartQuiz()">再测一次</button>
+        <div class="share-tip">截图分享给朋友，看看谁最先被抓 🔥</div>
+    </div>
+
+    <!-- 密码锁 -->
+    <div id="password-overlay">
+        <div class="pwd-card">
+            <div class="pwd-icon">🔒</div>
+            <div class="pwd-title">查看完整结果报告</div>
+            <div class="pwd-desc">
+                输入密码解锁你的专属<br>反侦察能力分析报告
+            </div>
+            <input type="text" class="pwd-input" id="pwd-input" placeholder="····" maxlength="4" autocomplete="off">
+            <div class="pwd-hint">提示：关注小红书「jiaheihe」获取密码</div>
+            <button class="pwd-btn" onclick="checkPassword()">解锁报告</button>
+            <div class="pwd-error" id="pwd-error">密码错误，请重新输入~</div>
+        </div>
+    </div>
+
+<script>
+// ========== 结果等级（score越高=越不容易被抓）==========
+const results = [
+    {
+        title: '隐形人',
+        subtitle: '被抓概率 ≈ 0% · 警方档案里查无此人',
+        emoji: '🫥',
+        level: 'S级',
+        tags: ['零痕迹', '完美清场', '反侦察大师', '建议从良'],
+        desc: '恭喜你，你就是传说中的"隐形人"。如果真的作案，警方连你的影子都摸不到。你做事滴水不漏，从不留下任何证据——没有指纹、没有DNA、没有监控画面、没有任何数字痕迹。甚至可能连你自己都忘了做过什么。说真的，以你这水平，去当个安全顾问或者做红队测试不香吗？别浪费天赋啊！',
+        minScore: 38
+    },
+    {
+        title: '高段位选手',
+        subtitle: '被抓概率 < 15% · 能撑过第一轮排查',
+        emoji: '😏',
+        level: 'A级',
+        tags: ['细节控', '有备无患', '偶尔大意', '需要更谨慎'],
+        desc: '你的反侦察能力相当不错。你知道戴手套、知道避开摄像头、知道销毁数字痕迹。但偶尔会因为过度自信而犯一些小错误——比如在案发现场附近买了个东西刷了卡，或者用了一个太明显的假身份。只要再细心一点，你基本可以高枕无忧。不过还是那句话：法网恢恢，疏而不漏。',
+        minScore: 28
+    },
+    {
+        title: '普通嫌疑人',
+        subtitle: '被抓概率 40%~65% · 撈不了太久',
+        emoji: '🤨',
+        level: 'B级',
+        tags: ['有基本意识', '漏洞不少', '容易被盯上', '三思而后行'],
+        desc: '你的反侦察能力……怎么说呢，及格线附近徘徊。你知道不能留指纹，但可能会忘记处理鞋印；你知道不能用手机，但可能会用公共WiFi登录自己的账号。警方大概一周到一个月内就能锁定你。你不是笨，只是不够专业。建议：如果你真的要干大事，先去看十遍《犯罪心理》和《CSI》。',
+        minScore: 18
+    },
+    {
+        title: '低智商犯罪预备役',
+        subtitle: '被抓概率 80%~95% · 和剧名完美契合',
+        emoji: '😂',
+        level: 'C级',
+        tags: ['操作离谱', '自投罗网', '警察都笑了', '喜剧担当'],
+        desc: '哈哈，你和《低智商犯罪》里的角色简直是亲兄弟！你的经典操作包括：作案时戴着口罩但没摘掉工牌；精心策划了逃跑路线但当天堵车；销毁了所有证据但把作案工具忘在了出租车后座。警察抓你的时候估计都忍不住笑出声。好消息是：你这种人就算真的犯罪了，判得也不会太重——因为法官会觉得你是无心之失。',
+        minScore: 8
+    },
+    {
+        title: '自首型选手',
+        subtitle: '被抓概率 99.9% · 不如直接自首算了',
+        emoji: '🤣',
+        level: 'D级',
+        tags: ['太诚实', '藏不住事', '主动送人头', '国家好公民'],
+        desc: '说实话，你根本不需要警察来抓你——你会自己把自己送进去。你的内心戏大概是这样的：作案成功 → 太紧张了睡不着 → 跟朋友喝酒时全说了 → 朋友报警 → 你还觉得朋友不够义气。或者更离谱：作案后因为良心不安，自己走到派出所门口犹豫要不要进去，结果被保安发现了。你这种性格，最适合的工作就是——做一个遵纪守法的好公民！这才是你的正确打开方式！',
+        minScore: 0
+    }
+];
+
+// ========== 题目（选项含score，越高越不容易被抓）==========
+const questions = [
+    {
+        q: '假设你要销毁一份重要文件，你会怎么处理？',
+        options: [
+            { text: '🔥 先撕碎，再用火机烧成灰，灰撒进马桶冲走', score: 5 },
+            { text: '✂️ 用碎纸机打碎，分装三个不同垃圾桶扔掉', score: 4 },
+            { text: '🗑️ 撕成几片揉成一团扔楼下垃圾箱', score: 2 },
+            { text: '📄 直接团成一团丢办公桌旁边的废纸篓', score: 0 }
+        ]
+    },
+    {
+        q: '你需要用一个新手机号来联系某人，你会怎么做？',
+        options: [
+            { text: '📱 用现金在异地购买一次性手机，用完即弃', score: 5 },
+            { text: '💳 用朋友的身份证办一张新卡，不用自己名字', score: 3 },
+            { text: '📲 在网上买个虚拟号，觉得这样查不到', score: 1 },
+            { text: '😅 就用自己的正常号码，反正没人会查', score: 0 }
+        ]
+    },
+    {
+        q: '作案后你在现场留下了脚印，你会怎么处理？',
+        options: [
+            { text: '👟 从一开始就穿一双大一码的便宜鞋，事后直接烧掉', score: 5 },
+            { text: '🧹 用随身带的工具清理掉明显脚印', score: 3 },
+            { text: '🤷 觉得脚印不算证据，应该没事吧', score: 1 },
+            { text: '👣 穿的是限量版球鞋，脚印特别有辨识度的那种', score: 0 }
+        ]
+    },
+    {
+        q: '有人问你"昨天晚上在哪"，你的反应是？',
+        options: [
+            { text: '😐 面不改色地说出一个提前准备好的不在场证明', score: 5 },
+            { text: '🤔 停顿一秒，然后自然地编一个合理的回答', score: 3 },
+            { text: '😰 眼神闪躲，支支吾吾说不清楚', score: 1 },
+            { text: '😂 直接慌了："你怎么知道的？！"', score: 0 }
+        ]
+    },
+    {
+        q: '关于社交媒体，你的做法是？',
+        options: [
+            { text: '🚫 作案前后一周完全不上任何社交平台', score: 5 },
+            { text: '📵 正常发内容但绝口不提相关的事', score: 3 },
+            { text: '🤳 发了一条"今天心情不好"但没说原因', score: 1 },
+            { text: '📸 发了个自拍定位就在案发现场旁边', score: 0 }
+        ]
+    },
+    {
+        q: '你需要在公共场合和某人接头交换物品，你会选择哪里？',
+        options: [
+            { text: '🚇 人流量极大的地铁站换乘通道，趁拥挤时完成', score: 5 },
+            { text: '☕ 一个偏僻的咖啡店角落，观察周围后再行动', score: 3 },
+            { text: '🌳 公园长椅上，觉得这里环境好又安静', score: 1 },
+            { text: '🏪 小区楼下的便利店门口，方便快捷', score: 0 }
+        ]
+    },
+    {
+        q: '警察找上门询问情况，你的表现是？',
+        options: [
+            { text: '⚖️ 冷静配合，每个回答都经过律师指导', score: 5 },
+            { text: '🤐 礼貌但简短地回答，不多说一个字', score: 3 },
+            { text: '😬 表现正常但因为太紧张说话有点结巴', score: 1 },
+            { text: '💬 一开口就说了太多细节，越描越黑', score: 0 }
+        ]
+    },
+    {
+        q: '关于你的浏览器搜索记录，你注意过吗？',
+        options: [
+            { text: '🧹 每次用完都清除缓存+Cookie+历史记录', score: 5 },
+            { text: '🔍 开了隐私模式/无痕浏览，觉得够安全了', score: 3 },
+            { text: '🤷 偶尔想起来才删一下', score: 1 },
+            { text: '📋 搜索记录里全是"如何销毁证据""什么算正当防卫"', score: 0 }
+        ]
+    },
+    {
+        q: '你最好的朋友被警察带走了，他/她会怎样？',
+        options: [
+            { text: '🤫 什么都不知道，因为我从来不跟任何人透露计划', score: 5 },
+            { text: '😤 他知道的不多，最多就是陪我吃过几次饭', score: 3 },
+            { text: '😬 可能会说漏嘴提到一些奇怪的时间点', score: 1 },
+            { text: '🗣️ 直接全招了："是他逼我干的！"', score: 0 }
+        ]
+    },
+    {
+        q: '做完一切之后，你最想做的事是什么？',
+        options: [
+            { text: '🧊 彻底消失一段时间，换城市、换形象、换生活节奏', score: 5 },
+            { text: '🏠 回家正常生活，装作什么都没发生过', score: 3 },
+            { text: '🎉 找朋友喝一顿庆祝一下，压压惊', score: 1 },
+            { text: '📱 发个朋友圈："终于搞定了！"配个庆祝表情', score: 0 }
+        ]
+    }
+];
+
+// ========== 密码 ==========
+const PASSWORD = '6768';
+
+// ========== 状态 ==========
+let currentQ = 0;
+let totalScore = 0;
+let shuffledQuestions = [];
+
+// ========== 洗牌函数 ==========
+function shuffleArray(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+// ========== 粒子 ==========
+function createParticles() {
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 15; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.width = (Math.random() * 3 + 1) + 'px';
+        p.style.height = p.style.width;
+        p.style.animationDuration = (Math.random() * 15 + 10) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(p);
+    }
+}
+createParticles();
+
+// ========== 开始测试 ==========
+function startQuiz() {
+    document.getElementById('cover-page').style.display = 'none';
+    document.getElementById('quiz-page').style.display = 'block';
+    currentQ = 0;
+    totalScore = 0;
+    shuffledQuestions = questions.map(q => ({
+        q: q.q,
+        options: shuffleArray(q.options)
+    }));
+    showQuestion();
+}
+
+// ========== 显示题目 ==========
+function showQuestion() {
+    const q = shuffledQuestions[currentQ];
+    document.getElementById('question-num').textContent = `问题 ${currentQ + 1} / ${shuffledQuestions.length}`;
+    document.getElementById('progress-fill').style.width = `${((currentQ) / shuffledQuestions.length) * 100}%`;
+
+    const qText = document.getElementById('question-text');
+    qText.textContent = q.q;
+    qText.className = 'question-text fade-in';
+
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+
+    q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn slide-up';
+        btn.style.animationDelay = (idx * 0.08) + 's';
+        btn.textContent = opt.text;
+        btn.onclick = () => selectOption(opt.score, idx);
+        container.appendChild(btn);
+    });
+}
+
+// ========== 选择答案 ==========
+function selectOption(score, optIdx) {
+    totalScore += score;
+
+    const btns = document.querySelectorAll('.option-btn');
+    btns.forEach(b => b.classList.remove('selected'));
+    btns[optIdx].classList.add('selected');
+
+    setTimeout(() => {
+        currentQ++;
+        if (currentQ < shuffledQuestions.length) {
+            showQuestion();
+        } else {
+            showResult();
+        }
+    }, 350);
+}
+
+// ========== 显示结果（先显示基础信息，详细报告需密码）==========
+function showResult() {
+    document.getElementById('quiz-page').style.display = 'none';
+    document.getElementById('result-page').style.display = 'block';
+
+    let result = results[results.length - 1];
+    for (let r of results) {
+        if (totalScore >= r.minScore) {
+            result = r;
+            break;
+        }
+    }
+
+    // 计算被抓概率（分数越高越不容易被抓）
+    // 满分50，最低0
+    const caughtPercent = Math.max(3, Math.min(97, Math.round((1 - totalScore / 50) * 100)));
+
+    document.getElementById('result-emoji').textContent = result.emoji;
+    document.getElementById('result-level').textContent = result.level;
+    document.getElementById('result-title').textContent = result.title;
+    document.getElementById('result-subtitle').textContent = result.subtitle;
+
+    // 标签
+    const tagsEl = document.getElementById('result-tags');
+    tagsEl.innerHTML = '';
+    result.tags.forEach(t => {
+        const span = document.createElement('span');
+        span.className = 'tag';
+        span.textContent = t;
+        tagsEl.appendChild(span);
+    });
+
+    // 描述（完整版，不需要密码也能看）
+    document.getElementById('result-desc').textContent = result.desc;
+
+    // 分数条（被抓概率：越高越危险）
+    const fill = document.getElementById('crime-score-fill');
+    fill.style.width = caughtPercent + '%';
+    if (caughtPercent >= 70) {
+        fill.style.background = 'linear-gradient(90deg, #ff6b6b, #ee5a24)';
+    } else if (caughtPercent >= 40) {
+        fill.style.background = 'linear-gradient(90deg, #ffa502, #ff6348)';
+    } else {
+        fill.style.background = 'linear-gradient(90deg, #7bed9f, #2ed573)';
+    }
+    document.getElementById('crime-percent').textContent = caughtPercent + '%';
+
+    // 动画
+    document.querySelector('.result-card').classList.remove('fade-in');
+    void document.querySelector('.result-card').offsetWidth;
+    document.querySelector('.result-card').classList.add('fade-in');
+}
+
+// ========== 密码检查 ==========
+function checkPassword() {
+    const input = document.getElementById('pwd-input').value.trim();
+    const errorEl = document.getElementById('pwd-error');
+    if (input === PASSWORD) {
+        errorEl.style.display = 'none';
+        document.getElementById('password-overlay').style.display = 'none';
+    } else {
+        errorEl.style.display = 'block';
+        document.getElementById('pwd-input').value = '';
+        document.getElementById('pwd-input').focus();
+    }
+}
+document.getElementById('pwd-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') checkPassword();
+});
+
+// ========== 重新开始 ==========
+function restartQuiz() {
+    document.getElementById('result-page').style.display = 'none';
+    document.getElementById('cover-page').style.display = 'flex';
+    currentQ = 0;
+    totalScore = 0;
+}
+</script>
+</body>
+</html>
