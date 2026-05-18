@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>职场奥德赛 | 你的灵魂适合哪种归宿</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      min-height: 100vh;
+      color: #e8e8e8;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    /* 封面页 */
+    .cover {
+      text-align: center;
+      padding: 60px 20px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+
+    .cover-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cover-subtitle {
+      font-size: 16px;
+      color: #a0a0a0;
+      margin-bottom: 40px;
+    }
+
+    .cover-quote {
+      background: rgba(255,255,255,0.05);
+      border-left: 3px solid #667eea;
+      padding: 20px;
+      margin: 30px 0;
+      text-align: left;
+      font-style: italic;
+      color: #b0b0b0;
+      font-size: 14px;
+    }
+
+    .cover-info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 30px 0;
+      font-size: 13px;
+      color: #888;
+    }
+
+    .cover-info span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 16px 48px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    /* 答题页 */
+    .quiz-page {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .progress-bar {
+      background: rgba(255,255,255,0.1);
+      height: 4px;
+      border-radius: 2px;
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    .question-counter {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 18px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 15px;
+    }
+
+    .option:hover {
+      background: rgba(102, 126, 234, 0.15);
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+
+    .option.selected {
+      background: rgba(102, 126, 234, 0.25);
+      border-color: #667eea;
+    }
+
+    /* 密码页 */
+    .password-page {
+      display: none;
+      text-align: center;
+      padding: 80px 20px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .password-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .password-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .password-hint {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 30px;
+    }
+
+    .password-input {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 15px 20px;
+      border-radius: 10px;
+      font-size: 18px;
+      color: white;
+      text-align: center;
+      width: 200px;
+      letter-spacing: 5px;
+    }
+
+    .password-input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .password-error {
+      color: #ff6b6b;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    /* 结果页 */
+    .result-page {
+      display: none;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .result-header {
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .result-icon {
+      font-size: 50px;
+      margin-bottom: 15px;
+    }
+
+    .result-type {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .result-subtitle {
+      font-size: 14px;
+      color: #888;
+    }
+
+    .result-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 25px;
+      margin: 20px 0;
+    }
+
+    .result-card-title {
+      font-size: 14px;
+      color: #667eea;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .result-card-content {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #c0c0c0;
+    }
+
+    .result-traits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 15px;
+    }
+
+    .trait-tag {
+      background: rgba(102, 126, 234, 0.2);
+      padding: 6px 14px;
+      border-radius: 15px;
+      font-size: 12px;
+      color: #a0b0ff;
+    }
+
+    .result-bar-container {
+      margin: 15px 0;
+    }
+
+    .result-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .result-bar {
+      background: rgba(255,255,255,0.1);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .result-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s ease;
+    }
+
+    .restart-btn {
+      display: block;
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #888;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: all 0.2s ease;
+    }
+
+    .restart-btn:hover {
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .highlight {
+      color: #667eea;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 封面页 -->
+    <div class="cover" id="coverPage">
+      <div class="cover-badge">职场奥德赛测试</div>
+      <h1 class="cover-title">你的灵魂<br>适合哪种归宿</h1>
+      <p class="cover-subtitle">国企 · 外企 · 公务员 · 大厂<br>自由职业 · 创业</p>
+      
+      <div class="cover-quote">
+        "奥德赛时期——那个迷失在海上的阶段。<br>
+        你不知道自己要去哪，但你知道自己不在哪。<br>
+        每个选择都是一座岛屿，你只是还没找到属于你的那一个。"
+      </div>
+      
+      <div class="cover-info">
+        <span>📝 15题</span>
+        <span>⏱️ 3分钟</span>
+      </div>
+      
+      <button class="btn-primary" onclick="startQuiz()">开始探索</button>
+    </div>
+
+    <!-- 答题页 -->
+    <div class="quiz-page" id="quizPage">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="question-counter" id="questionCounter">问题 1/15</div>
+      <div class="question-text" id="questionText"></div>
+      <div class="options" id="optionsContainer"></div>
+    </div>
+
+    <!-- 密码页 -->
+    <div class="password-page" id="passwordPage">
+      <div class="password-icon">🔐</div>
+      <div class="password-title">查看完整结果</div>
+      <div class="password-hint">输入密码解锁你的职场归宿</div>
+      <input type="text" class="password-input" id="passwordInput" maxlength="4" placeholder="____">
+      <div class="password-error" id="passwordError">密码错误，请重试</div>
+      <button class="btn-primary" style="margin-top: 20px;" onclick="checkPassword()">解锁</button>
+    </div>
+
+    <!-- 结果页 -->
+    <div class="result-page" id="resultPage">
+      <div class="result-header">
+        <div class="result-icon" id="resultIcon"></div>
+        <div class="result-type" id="resultType"></div>
+        <div class="result-subtitle" id="resultSubtitle"></div>
+      </div>
+      
+      <div class="result-card">
+        <div class="result-card-title">📍 你的职场坐标</div>
+        <div class="result-card-content" id="resultDescription"></div>
+      </div>
+      
+      <div class="result-card">
+        <div class="result-card-title">🎯 为什么适合你</div>
+        <div class="result-card-content" id="resultReason"></div>
+        <div class="result-traits" id="resultTraits"></div>
+      </div>
+      
+      <div class="result-card">
+        <div class="result-card-title">📊 六维匹配度</div>
+        <div id="barsContainer"></div>
+      </div>
+      
+      <button class="restart-btn" onclick="location.reload()">重新测试</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        text: "周一早上，闹钟响了，你的第一反应是：",
+        options: [
+          { text: "再睡5分钟...反正没人管", scores: { gov: 1, soe: 1, free: 1 } },
+          { text: "看看今天有什么重要会议", scores: { corp: 1, startup: 1 } },
+          { text: "想想今天要搞定哪些事，有点兴奋", scores: { startup: 2, corp: 1 } },
+          { text: "已经醒了，在规划今天的产出", scores: { startup: 2, free: 1 } }
+        ]
+      },
+      {
+        text: "领导让你做一个你完全不认同的决定，你会：",
+        options: [
+          { text: "表面答应，按自己想法偷偷做", scores: { corp: 1, startup: 1 } },
+          { text: "找机会委婉表达不同意见", scores: { mnc: 1, corp: 1 } },
+          { text: "直接说我觉得这不对", scores: { startup: 2, free: 1 } },
+          { text: "算了，照做吧，省得麻烦", scores: { gov: 2, soe: 1 } }
+        ]
+      },
+      {
+        text: "你理想中的工作节奏是：",
+        options: [
+          { text: "朝九晚五，到点下班，生活是自己的", scores: { gov: 2, mnc: 1 } },
+          { text: "忙的时候很忙，但项目结束后能喘口气", scores: { corp: 1, startup: 1 } },
+          { text: "每天都不一样，讨厌重复", scores: { startup: 2, free: 2 } },
+          { text: "自己掌控时间，可能半夜干活早上睡觉", scores: { free: 2, startup: 1 } }
+        ]
+      },
+      {
+        text: "关于「稳定」，你的态度是：",
+        options: [
+          { text: "稳定是安全感的基础，很重要", scores: { gov: 2, soe: 2 } },
+          { text: "稳定还行，但不能无聊", scores: { mnc: 1, corp: 1 } },
+          { text: "稳定=温水煮青蛙，有点怕", scores: { startup: 2, free: 1 } },
+          { text: "我宁愿不稳定，也要有意思", scores: { startup: 1, free: 2 } }
+        ]
+      },
+      {
+        text: "一个新项目，没人告诉你怎么做，你的反应：",
+        options: [
+          { text: "有点慌，希望有人带", scores: { gov: 1, soe: 1 } },
+          { text: "先查资料，看看别人怎么做的", scores: { mnc: 1, corp: 1 } },
+          { text: "兴奋！终于可以自己发挥了", scores: { startup: 2, free: 2 } },
+          { text: "直接开干，边做边调整", scores: { startup: 2, free: 1 } }
+        ]
+      },
+      {
+        text: "你对「加班」的看法：",
+        options: [
+          { text: "能不加就不加，我的时间很值钱", scores: { gov: 2, mnc: 1 } },
+          { text: "有意义的加班可以，瞎忙不行", scores: { corp: 1, startup: 1 } },
+          { text: "为自己加班不算加班", scores: { startup: 2, free: 2 } },
+          { text: "无所谓，反正我的时间我说了算", scores: { free: 2, startup: 1 } }
+        ]
+      },
+      {
+        text: "你更看重什么？",
+        options: [
+          { text: "社会地位和体面", scores: { gov: 2, mnc: 1 } },
+          { text: "专业能力和行业认可", scores: { mnc: 2, corp: 1 } },
+          { text: "赚钱和成长速度", scores: { corp: 2, startup: 2 } },
+          { text: "自由和掌控感", scores: { free: 2, startup: 1 } }
+        ]
+      },
+      {
+        text: "面对办公室政治，你通常会：",
+        options: [
+          { text: "尽量避开，做好自己的事", scores: { mnc: 1, corp: 1 } },
+          { text: "学会适应，这是生存技能", scores: { gov: 2, soe: 2 } },
+          { text: "受不了这个，想逃", scores: { startup: 1, free: 2 } },
+          { text: "能玩就玩，玩不了就走人", scores: { free: 1, startup: 1 } }
+        ]
+      },
+      {
+        text: "你理想的收入结构是：",
+        options: [
+          { text: "稳定月薪+年终奖，可预期", scores: { gov: 2, soe: 2, mnc: 1 } },
+          { text: "有涨幅空间，能跳槽涨薪", scores: { corp: 2, mnc: 1 } },
+          { text: "高风险高回报，可能暴富", scores: { startup: 2 } },
+          { text: "多渠道收入，不依赖单一来源", scores: { free: 2, startup: 1 } }
+        ]
+      },
+      {
+        text: "如果明天不用工作了，你会：",
+        options: [
+          { text: "太好了，躺平！", scores: { gov: 1, soe: 1 } },
+          { text: "休息一阵，但还是会想找点事做", scores: { mnc: 1, corp: 1 } },
+          { text: "会焦虑，我需要创造价值的感觉", scores: { startup: 2, corp: 1 } },
+          { text: "终于可以做自己想做的事了！", scores: { free: 2, startup: 1 } }
+        ]
+      },
+      {
+        text: "你对待「规则」的态度：",
+        options: [
+          { text: "规则就是用来遵守的", scores: { gov: 2, soe: 2 } },
+          { text: "遵守，但可以在框架内创新", scores: { mnc: 1, corp: 1 } },
+          { text: "不合理的规则应该被改变", scores: { startup: 2, free: 1 } },
+          { text: "规则是什么？能吃吗？", scores: { free: 2, startup: 1 } }
+        ]
+      },
+      {
+        text: "团队协作时，你更倾向于：",
+        options: [
+          { text: "配合团队，做好分内事", scores: { gov: 1, soe: 1, mnc: 1 } },
+          { text: "推动团队，让大家往一个方向走", scores: { corp: 1, startup: 1 } },
+          { text: "独立工作，协作效率太低", scores: { free: 2, startup: 1 } },
+          { text: "我能一个人搞定一整个项目", scores: { startup: 1, free: 2 } }
+        ]
+      },
+      {
+        text: "关于「职业规划」，你的状态是：",
+        options: [
+          { text: "有清晰的5年、10年目标", scores: { mnc: 1, corp: 1 } },
+          { text: "有方向，但会根据情况调整", scores: { startup: 1, free: 1 } },
+          { text: "没什么规划，走一步看一步", scores: { gov: 1, free: 1 } },
+          { text: "规划不如变化，抓住机会更重要", scores: { startup: 2, free: 1 } }
+        ]
+      },
+      {
+        text: "如果创业失败，你会：",
+        options: [
+          { text: "找份稳定的工作，回归正常生活", scores: { gov: 2, soe: 1 } },
+          { text: "总结经验，去大厂积累资源", scores: { corp: 2, mnc: 1 } },
+          { text: "休息一下，准备下一次创业", scores: { startup: 2 } },
+          { text: "本来就没有「失败」这个概念，只是换条路", scores: { free: 2, startup: 1 } }
+        ]
+      },
+      {
+        text: "最后，你觉得「奥德赛时期」对你来说是：",
+        options: [
+          { text: "痛苦的，我想快点找到归宿", scores: { gov: 1, soe: 1 } },
+          { text: "迷茫的，但也在探索可能性", scores: { mnc: 1, corp: 1 } },
+          { text: "必要的，这是成长的必经之路", scores: { startup: 1, free: 1 } },
+          { text: "享受的，我喜欢这种不确定性", scores: { free: 2, startup: 1 } }
+        ]
+      }
+    ];
+
+    const resultTypes = {
+      gov: {
+        name: "体制内公务员",
+        icon: "🏛️",
+        subtitle: "稳稳的幸福守护者",
+        description: "你的灵魂适合在体制内找到安放之处。你不是不想奋斗，而是更懂得在稳定中寻找意义。你重视可预期的生活节奏，享受规则带来的安全感，擅长在框架内稳步前进。",
+        reason: "你的性格特质——沉稳、有耐心、懂得权衡——在体制内是稀缺资源。你不是躺平型，而是在正确的轨道上持续前进。你会成为那个既能适应规则，又能在规则内做出成绩的人。",
+        traits: ["稳定偏好", "规则适应力强", "长期主义", "社交直觉敏锐", "风险厌恶"]
+      },
+      soe: {
+        name: "国企央企",
+        icon: "🏢",
+        subtitle: "平衡术大师",
+        description: "你适合国企的环境——既有体制的稳定性，又有企业的运转逻辑。你能在规则和效率之间找到平衡点，既能适应层级文化，又不会完全被它困住。",
+        reason: "你的特质在国企是稀缺的：有进取心但不过度冒进，有主见但懂得表达方式。你会成为国企里那个「靠谱」的人——既不激进，也不躺平，在合适的时机做出合适的成绩。",
+        traits: ["职场情商高", "适应性强", "有分寸感", "善于等待时机", "资源整合能力"]
+      },
+      mnc: {
+        name: "外企",
+        icon: "🌍",
+        subtitle: "规则内的自由人",
+        description: "你的灵魂适合外企的环境——清晰的规则、透明的晋升路径、相对平等的沟通文化。你喜欢有边界的工作方式，既能独立思考，也愿意在成熟的体系内成长。",
+        reason: "你的专业主义倾向和沟通能力在外企会被放大。你适合那些真正看能力而非关系的环境，而外企正是这种文化最成熟的土壤。你会在这里找到被尊重的感觉。",
+        traits: ["专业主义", "跨文化沟通", "工作生活平衡", "结果导向", "表达能力强"]
+      },
+      corp: {
+        name: "互联网大厂",
+        icon: "🚀",
+        subtitle: "效率至上的战斗者",
+        description: "你适合大厂快节奏的环境——喜欢挑战、成长速度快、能承受压力。你不是为了躺平而来的，你想要的是高速成长和与之匹配的回报。",
+        reason: "你有野心，但不是盲目的野心。大厂能给你提供资源、平台、视野，你只需要把这些转化为自己的能力资产。你适合做那个在激烈竞争中站稳脚跟的人。",
+        traits: ["抗压能力强", "成长欲望强", "结果导向", "适应变化", "项目推动力"]
+      },
+      startup: {
+        name: "创业者",
+        icon: "🔥",
+        subtitle: "不确定性中寻找确定",
+        description: "你的灵魂不属于任何一家公司——它属于你自己创造的事业。你愿意承担风险，因为你相信潜在的回报。你不是为了稳定而活，而是为了意义和可能性。",
+        reason: "你有创业者的核心特质：渴望掌控、愿意冒险、能从混乱中创造秩序。你不是来打工的，你是来创造价值的。无论成功与否，这个过程本身对你就有意义。",
+        traits: ["风险承担者", "自我驱动", "从0到1能力", "抗压", "愿景思维"]
+      },
+      free: {
+        name: "自由职业者",
+        icon: "🦋",
+        subtitle: "为自己而活的创作者",
+        description: "你的灵魂不属于任何组织——它属于自由本身。你不是逃避工作，而是拒绝被定义。你想要的是掌控感、多元性、以及用自己的方式创造价值的权利。",
+        reason: "你的核心驱动力是自主——这不是懒，而是对生命质量的要求。你适合用自己的技能和时间直接交换价值，而不是通过组织这个中介。你需要的是建立自己的商业模式。",
+        traits: ["自我管理", "多元收入思维", "独处能力强", "创造欲", "时间掌控欲"]
+      }
+    };
+
+    const barColors = {
+      gov: "#4a90d9",
+      soe: "#5c6bc0",
+      mnc: "#26a69a",
+      corp: "#ff7043",
+      startup: "#ef5350",
+      free: "#ab47bc"
+    };
+
+    const barLabels = {
+      gov: "公务员",
+      soe: "国企",
+      mnc: "外企",
+      corp: "大厂",
+      startup: "创业",
+      free: "自由职业"
+    };
+
+    let currentQuestion = 0;
+    let scores = { gov: 0, soe: 0, mnc: 0, corp: 0, startup: 0, free: 0 };
+
+    function startQuiz() {
+      document.getElementById('coverPage').style.display = 'none';
+      document.getElementById('quizPage').style.display = 'block';
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('questionCounter').textContent = `问题 ${currentQuestion + 1}/15`;
+      document.getElementById('progressFill').style.width = `${((currentQuestion) / 15) * 100}%`;
+      document.getElementById('questionText').textContent = q.text;
+      
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+      
+      q.options.forEach((opt, index) => {
+        const div = document.createElement('div');
+        div.className = 'option';
+        div.textContent = opt.text;
+        div.onclick = () => selectOption(index);
+        container.appendChild(div);
+      });
+    }
+
+    function selectOption(index) {
+      const options = document.querySelectorAll('.option');
+      options.forEach(opt => opt.classList.remove('selected'));
+      options[index].classList.add('selected');
+      
+      // 累加分数
+      const selectedScores = questions[currentQuestion].options[index].scores;
+      for (const [key, value] of Object.entries(selectedScores)) {
+        scores[key] += value;
+      }
+      
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+          showQuestion();
+        } else {
+          showPasswordPage();
+        }
+      }, 300);
+    }
+
+    function showPasswordPage() {
+      document.getElementById('quizPage').style.display = 'none';
+      document.getElementById('passwordPage').style.display = 'block';
+      document.getElementById('passwordInput').focus();
+      
+      document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkPassword();
+      });
+    }
+
+    function checkPassword() {
+      const password = document.getElementById('passwordInput').value;
+      if (password === '5566') {
+        showResult();
+      } else {
+        document.getElementById('passwordError').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('passwordError').style.display = 'none';
+        }, 2000);
+      }
+    }
+
+    function showResult() {
+      document.getElementById('passwordPage').style.display = 'none';
+      document.getElementById('resultPage').style.display = 'block';
+      
+      // 找出最高分的类型
+      let maxScore = 0;
+      let maxType = 'corp';
+      for (const [key, value] of Object.entries(scores)) {
+        if (value > maxScore) {
+          maxScore = value;
+          maxType = key;
+        }
+      }
+      
+      const result = resultTypes[maxType];
+      document.getElementById('resultIcon').textContent = result.icon;
+      document.getElementById('resultType').textContent = result.name;
+      document.getElementById('resultSubtitle').textContent = result.subtitle;
+      document.getElementById('resultDescription').textContent = result.description;
+      document.getElementById('resultReason').textContent = result.reason;
+      
+      // 特征标签
+      const traitsContainer = document.getElementById('resultTraits');
+      result.traits.forEach(trait => {
+        const tag = document.createElement('span');
+        tag.className = 'trait-tag';
+        tag.textContent = trait;
+        traitsContainer.appendChild(tag);
+      });
+      
+      // 计算总分用于百分比
+      const totalScore = Object.values(scores).reduce((a, b) => a + b, 0);
+      
+      // 六维匹配度条
+      const barsContainer = document.getElementById('barsContainer');
+      const sortedScores = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      
+      sortedScores.forEach(([key, value]) => {
+        const percentage = Math.round((value / totalScore) * 100);
+        const div = document.createElement('div');
+        div.className = 'result-bar-container';
+        div.innerHTML = `
+          <div class="result-bar-label">
+            <span>${barLabels[key]}</span>
+            <span>${percentage}%</span>
+          </div>
+          <div class="result-bar">
+            <div class="result-bar-fill" style="width: 0%; background: ${barColors[key]};"></div>
+          </div>
+        `;
+        barsContainer.appendChild(div);
+        
+        // 动画效果
+        setTimeout(() => {
+          div.querySelector('.result-bar-fill').style.width = `${percentage}%`;
+        }, 100);
+      });
+    }
+  </script>
+</body>
+</html>
